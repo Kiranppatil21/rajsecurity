@@ -14,7 +14,7 @@
    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"> -->
     <!-- Custom CSS -->
     <link href="{{ asset('css/frontend.css') }}" rel="stylesheet">
  
@@ -28,14 +28,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
 	<link rel="stylesheet" href="{{ asset('css/main2.css') }}">
+    <style>
+        nav.nav-link{
+    color: #f8f9fa !important;
+}
+    </style>
 
     @stack('styles')
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" style="background-color: #01081a !important; color: #f8f9fa !important;">
         <div class="container">
-            <a class="navbar-brand" href="{{ route('home') }}">
+            <a class="navbar-brand" style="height: auto important;" href="{{ route('home') }}">
             <img style="height:100px !important" src="./images/logo/Raj Security logo.webp" loading="lazy" alt="Logo">    
           
             </a>
@@ -46,15 +51,15 @@
 
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('home') }}">Home</a>
-                    </li>
-                    @foreach($menuPages as $page)
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('page.show', $page->slug) }}">{{ $page->title }}</a>
-                        </li>
-                    @endforeach
-                </ul>
+        @foreach($headerPages as $page)
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('page.show', $page->slug) }}">
+                    {{ $page->title }}
+                </a>
+            </li>
+        @endforeach
+    </ul>
+                
             </div>
         </div>
     </nav>
@@ -64,121 +69,23 @@
         @yield('content')
     </main>
 
-    <footer class="bg-dark text-white">
-        <div class="container py-4">
-           <div class="footer-sec">
-            <div class="container">
-                <div class="row"></div><br><br>
+   @include('partials.footer')
 
-                <!-- Address -->
-                <div class="row">
-                    <div class="col-md-3 col-sm-6">
-                        <div class="footer-wedget-one">
-                            <a href="{{ route('home') }}">
-                                <img style="height:100px !important" src="./images/logo/Raj Security logo.webp" loading="lazy" alt="Logo"> 
-                               
-                            </a>
-                            <p style="text-align: justify;">
-                                We are in this field since 2006 there are many satisfied customers you may refer.
-                                We provide CCTV Camera, Biometric Systems, for further security. Video Conference systems
-                                are also installed by us to communicate with each other.
-                            </p>
-                            <div class="footer-social-profile">
-                                <ul>
-                                    <li>
-                                        <a href="https://www.facebook.com/rajsecuritrsfmpl" aria-label="facebook link">
-                                            <i class="fa fa-facebook"></i>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://www.instagram.com/" aria-label="instagram link">
-                                            <i class="fa fa-instagram"></i>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="#" aria-label="twitter link">
-                                            <i class="fa fa-twitter"></i>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-3 col-sm-6">
-                        <div class="footer-widget-menu">
-                            <h2>Quick links</h2>
-                            <ul>
-                                <li><a href="{{ route('home') }}">Home</a></li>
-                                <li><a href="{{ url('about') }}">About Us</a></li>
-                                <li><a href="{{ url('services') }}">Services</a></li>
-                                <li><a href="{{ url('termsandconditions') }}">T&amp;C</a></li>
-                                <li><a href="{{ url('clients') }}">Clients</a></li>
-                                <li><a href="{{ url('careers') }}">Careers</a></li>
-                                <li><a href="{{ url('gallery') }}">Gallery</a></li>
-                                <li><a href="{{ url('contact') }}">Contact Us</a></li>
-                                <li><a href="http://blog.rajsecurityservices.com/">Blog</a></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="col-md-3 col-sm-6">
-                        <div class="footer-widget-menu">
-                            <h2>Services</h2>
-                            <ul>
-                                <li><a href="{{ url('service/residential') }}">Residential Security Services</a></li>
-                                <li><a href="{{ url('service/commercial') }}">Commercial Security Services</a></li>
-                                <li><a href="{{ url('service/industrial') }}">Industrial Security Services</a></li>
-                                <li><a href="{{ url('service/event') }}">Event Security Services</a></li>
-                                <li><a href="{{ url('service/bodyguard') }}">Personal Bodyguard Services</a></li>
-                                <li><a href="{{ url('service/cctv') }}">CCTV Monitoring & Surveillance</a></li>
-                                <li><a href="{{ url('service/fire-watch') }}">Fire Watch Security</a></li>
-                                <li><a href="{{ url('service/patrol') }}">Mobile Patrol Security</a></li>
-                                <li><a href="{{ url('service/construction') }}">Construction Site Security</a></li>
-                                <li><a href="{{ url('service/retail') }}">Retail Security Services</a></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="col-md-3 col-sm-6">
-                        <div class="footer-wedget-four">
-                            <h2>Corporate Office</h2>
-                            <div class="inner-box">
-                                <div class="media">
-                                    <div class="inner-item">
-                                        <div class="media-left">
-                                            <span class="icon">
-                                                <i class="fa fa-phone"></i>&nbsp;020-46761713<br>
-                                                <i class="fa fa-phone"></i>&nbsp;+919970053346<br>
-                                                <i class="fa fa-phone"></i>&nbsp;+919859522522
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <br>
-                                <div class="media">
-                                    <div class="inner-item">
-                                        <div class="media-left">
-                                            <span class="icon">
-                                                <i class="fa fa-envelope"></i>&nbsp;admin@rajsecurityservices.com<br>
-                                                <i class="fa fa-envelope"></i>&nbsp;raj.service11@gmail.com
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <br>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-        </div>
-            <hr>
-            <div class="text-center">
-                <p>&copy; {{ date('Y') }} Raj Security and Facilty Management Pvt Ltd . All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
+<div class="footer-bottom-sec" style="100%">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 col-lg-12  col-sm-12">
+					<div class="copy-right">
+						<p> Copyright © {{ date('Y') }} <span><a href="index.html" style="color: #fff;">Raj Security and Facilty
+									Management Pvt Ltd</a></span> |
+							All Rights Reserved
+							| Powered by <span><a href="https://searchsolutiontechnology.com/" style="color: #fff;"> Search Solution Technology
+								</a></span></p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
     <!-- Bootstrap JS -->
     <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> -->
     @stack('scripts')

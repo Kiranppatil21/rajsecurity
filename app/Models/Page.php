@@ -16,7 +16,11 @@ class Page extends Model
         'meta_description',
         'meta_keywords',
         'is_active',
-        'sort_order'
+        'sort_order',
+        'show_in_header',
+        'show_in_footer_links',
+        'show_in_footer_services',
+        'footer_order'
     ];
 
     protected $casts = [

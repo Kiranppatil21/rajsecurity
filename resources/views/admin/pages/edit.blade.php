@@ -120,6 +120,30 @@
                         </div>
                     </div>
 
+<div class="form-check mt-2">
+    <input class="form-check-input" type="checkbox" name="show_in_footer_links" id="show_in_footer_links"
+        value="1" {{ old('show_in_footer_links', $page->show_in_footer_links ?? 0) ? 'checked' : '' }}>
+    <label class="form-check-label" for="show_in_footer_links">
+        Show in Footer (Quick Links)
+    </label>
+</div>
+<div class="form-check mt-2">
+    <input class="form-check-input" type="checkbox" name="show_in_header" id="show_in_header"
+        value="1" {{ old('show_in_header', $page->show_in_header ?? 0) ? 'checked' : '' }}>
+    <label class="form-check-label" for="show_in_header">
+        Show in Header Menu
+    </label>
+</div>
+
+<div class="form-check mt-2">
+    <input class="form-check-input" type="checkbox" name="show_in_footer_services" id="show_in_footer_services"
+        value="1" {{ old('show_in_footer_services', $page->show_in_footer_services ?? 0) ? 'checked' : '' }}>
+    <label class="form-check-label" for="show_in_footer_services">
+        Show in Footer (Services)
+    </label>
+</div>
+
+
                     <div class="mt-3 d-grid gap-2">
                         <button type="submit" class="btn btn-primary">
                             <i class="fas fa-save me-1"></i>Update Page

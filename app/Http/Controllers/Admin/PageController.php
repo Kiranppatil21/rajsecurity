@@ -29,6 +29,10 @@ class PageController extends Controller
             'meta_keywords' => 'nullable|max:255',
             'is_active' => 'boolean',
             'sort_order' => 'integer|min:0',
+            'show_in_header' => 'nullable|boolean',
+            'show_in_footer_links' => 'nullable|boolean',
+            'show_in_footer_services' => 'nullable|boolean',
+            'footer_order' => 'nullable|integer'
         ]);
 
         Page::create([
@@ -39,6 +43,13 @@ class PageController extends Controller
             'meta_keywords' => $request->meta_keywords,
             'is_active' => $request->boolean('is_active', true),
             'sort_order' => $request->sort_order ?? 0,
+            // Checkbox values come as 'on' or missing, so:
+            'show_in_header' => $request->has('show_in_header'),
+            'show_in_footer_links' => $request->has('show_in_footer_links'),
+            'show_in_footer_services' => $request->has('show_in_footer_services'),
+            'footer_order' => $request->input('footer_order', 0),
+
+
         ]);
 
         return redirect()->route('admin.pages.index')->with('success', 'Page created successfully!');
@@ -73,6 +84,11 @@ class PageController extends Controller
             'meta_keywords' => $request->meta_keywords,
             'is_active' => $request->boolean('is_active'),
             'sort_order' => $request->sort_order,
+             // Checkbox values come as 'on' or missing, so:
+            'show_in_header' => $request->has('show_in_header'),
+            'show_in_footer_links' => $request->has('show_in_footer_links'),
+            'show_in_footer_services' => $request->has('show_in_footer_services'),
+            'footer_order' => $request->input('footer_order', 0),
         ]);
 
         return redirect()->route('admin.pages.index')->with('success', 'Page updated successfully!');

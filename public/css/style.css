@@ -5,6 +5,13 @@ body{
     font-family:'Cambria',Verdana, Geneva, sans-serif;
 
 }
+nav.bg-primary {
+    color: #fff;
+    background-color: #020e2a !important;
+}
+nav.nav-link{
+    color: #f8f9fa !important;
+}
 @font-face {
     font-family: 'cambriab';
     src: url('cambriab.ttf');

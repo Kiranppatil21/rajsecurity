@@ -833,10 +833,9 @@ text-transform: capitalize;
 
 .service-inner{position:relative;overflow:hidden;margin-bottom: 30px;}
 .service-details{
-	height: 100%;
 	padding: 20px;
 	transition: all 0.4s ease 0s;
-	background: #fff;
+	background: #fab909;
 	position: relative;
 	z-index: 2;
 }
@@ -2201,7 +2200,7 @@ padding-left: 0;
 20.Footer Section 
 ======================*/
 footer {
-  background: #020e2a;
+  background: #01081a;
   position: relative;
 }
 .footer-sec {
