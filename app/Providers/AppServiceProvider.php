@@ -4,6 +4,7 @@ namespace App\Providers;
 use App\Models\Page;
 use App\Models\FooterSetting;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Pagination\Paginator;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -44,6 +45,7 @@ class AppServiceProvider extends ServiceProvider
             ->get();
         $footerSettings = FooterSetting::first();
         $view->with(compact('footerLinks','footerServices','footerSettings'));
+        Paginator::useBootstrap();
     });
     }
 }

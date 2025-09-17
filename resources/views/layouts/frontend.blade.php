@@ -16,6 +16,11 @@
     <!-- Font Awesome -->
     <!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"> -->
     <!-- Custom CSS -->
+     <!-- In your <head> -->
+
+<!-- Just before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
     <link href="{{ asset('css/frontend.css') }}" rel="stylesheet">
  
 <link rel="stylesheet" href="{{ asset('css/font-awesome.min.css') }}">
@@ -70,7 +75,15 @@
     </main>
 
    @include('partials.footer')
+<!--------------------------------------------- whatsup and call tab ---------------------------------------------->
+<a target="blank"
+	href="https://api.whatsapp.com/send?phone=+91%208411950503&text=Hi%20there!%20I%20am%20interested%20in%20your%20service%20:)"
+	class="stt2">
+	<img src="img/w1.png" alt="What's up" /></a>
 
+<a href="tel:+919859522522" aria-label="phone" class="stt">
+	<i class="fa fa-phone fa-spin" style="font-size: 35px; margin-top: 11px; color: #fff"></i></a>
+<!--------------------------------------------- whatsup and call tab end ---------------------------------------------->
 <div class="footer-bottom-sec" style="100%">
 		<div class="container">
 			<div class="row">

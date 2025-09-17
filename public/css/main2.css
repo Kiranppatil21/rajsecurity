@@ -39,6 +39,13 @@
   border: 0;
   outline: none; }
 
+h1.mb-4 {
+    margin-bottom: 1.5rem !important;
+    text-align: center;
+}
+#navbarNav{
+    margin-left: 50%;
+}
 html,
 body {
 height: 100%;
@@ -3445,4 +3452,7 @@ a.close-me,
 		display: inline-block;
 		transition: background-color 0.6s ease;
 	  } */
+
+	
+
 	  
